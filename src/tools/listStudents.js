@@ -12,8 +12,14 @@ function formatStudent(s) {
 
 const listStudentsTool = {
   name: "list_students",
-  description:
-    "Return the students this caller is allowed to act for, optionally filtered by name.",
+  description: [
+    "List students this caller is authorized to act for, optionally filtered by name.",
+    "WHEN TO CALL: First step when you need a student_id (e.g. a parent asks about 'my kid', a coach asks about 'Aarav', or before calling roadmap/session/progress tools).",
+    "WHEN NOT TO CALL: Do not call to check if another family's student exists or to enumerate IDs.",
+    "ARGS: name (optional, string 1-100 chars, case-insensitive substring match; trimmed before matching).",
+    "RESPONSE: { students: [{ student_id, name, grade, coach_id, status }] } sorted by student_id. Private contact fields are omitted.",
+    "ERRORS: forbidden -> caller/role is invalid; stop and do not retry with other IDs. not_found -> no accessible student matches name; tell the user no matching student was found under their account. needs_clarification -> multiple accessible students match; ask the user to pick one from the candidates listed in the message. invalid_request -> malformed or blank name filter.",
+  ].join(" "),
   input_schema: {
     type: "object",
     properties: {

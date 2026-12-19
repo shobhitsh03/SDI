@@ -230,3 +230,4 @@ describe("escalate_to_coach & log_feedback", () => {
     expect(readActionLogs()).toHaveLength(1);
   });
 });
+

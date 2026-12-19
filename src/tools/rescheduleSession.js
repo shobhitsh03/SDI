@@ -9,8 +9,14 @@ const WINTER_BREAK_END = "2027-01-03";
 
 const rescheduleSessionTool = {
   name: "reschedule_session",
-  description:
-    "Reschedule a scheduled future mentor session for a student. Allowed for parents and coaches only.",
+  description: [
+    "REAL ACTION (modifies the student's schedule and writes to the action log): move an upcoming scheduled mentor session to a new date/time. ONLY call AFTER the user has clearly confirmed the exact session and new date/time with timezone.",
+    "WHEN TO CALL: When an authorized parent or coach confirms they want to move a specific scheduled future session (call list_sessions first if session_id is unknown).",
+    "WHEN NOT TO CALL: Do NOT call on behalf of a teen (teens are not allowed to reschedule directly). Do NOT call for speculative 'what if' questions, unconfirmed requests, past sessions, completed sessions, or cancelled sessions.",
+    "ARGS: session_id (required, exact ID e.g. S005); new_datetime (required, strict ISO-8601 datetime WITH explicit timezone offset, e.g. '2026-12-28T17:30:00+05:30' or '2026-12-28T12:00:00Z' — never omit the offset). Rules enforced: >=12 hours notice before both current and new start, no winter break dates (2026-12-30 to 2027-01-03 IST), max 3 reschedules/student/month, no student or mentor clash, not equal to current time.",
+    "RESPONSE: { session: { session_id, student_id, type, mentor_name, start (+05:30), duration_min, status, summary } } (plus internal_note for assigned coaches only). Repeating the exact same request returns the prior result without duplicate logging.",
+    "ERRORS: forbidden -> teen caller, unauthorized session, or unknown session_id; do NOT retry with other IDs. invalid_request -> malformed datetime, missing timezone, past/cancelled/completed session, <12h notice, winter break, monthly limit reached, same time, or clash; explain the reason to the user and ask for another valid slot.",
+  ].join(" "),
   input_schema: {
     type: "object",
     required: ["session_id", "new_datetime"],
@@ -168,3 +174,4 @@ const rescheduleSessionTool = {
 };
 
 module.exports = rescheduleSessionTool;
+
