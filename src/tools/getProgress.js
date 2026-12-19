@@ -65,3 +65,4 @@ const getProgressTool = {
 };
 
 module.exports = getProgressTool;
+

@@ -4,6 +4,9 @@ const getRoadmapTool = require("./getRoadmap");
 const listSessionsTool = require("./listSessions");
 const getProgressTool = require("./getProgress");
 const searchFaqsTool = require("./searchFaqs");
+const rescheduleSessionTool = require("./rescheduleSession");
+const escalateToCoachTool = require("./escalateToCoach");
+const logFeedbackTool = require("./logFeedback");
 
 const tools = new Map();
 
@@ -28,6 +31,9 @@ registerTool(getRoadmapTool);
 registerTool(listSessionsTool);
 registerTool(getProgressTool);
 registerTool(searchFaqsTool);
+registerTool(rescheduleSessionTool);
+registerTool(escalateToCoachTool);
+registerTool(logFeedbackTool);
 
 module.exports = {
   registerTool,

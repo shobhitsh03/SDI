@@ -342,3 +342,4 @@ describe("search_faqs", () => {
     expect(none.body.error.code).toBe("not_found");
   });
 });
+

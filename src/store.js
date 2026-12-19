@@ -150,6 +150,8 @@ function initState() {
     nextFeedbackSeq: 1,
     // Tracks exact action requests already completed, so repeats don't double-log.
     completedActions: new Map(),
+    // Tracks successful reschedules per student/month for the monthly limit (F017).
+    rescheduleHistory: [],
   };
 }
 
