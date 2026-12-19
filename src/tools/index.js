@@ -1,4 +1,10 @@
 // Central tool registry (Map avoids prototype key collisions like "__proto__").
+const listStudentsTool = require("./listStudents");
+const getRoadmapTool = require("./getRoadmap");
+const listSessionsTool = require("./listSessions");
+const getProgressTool = require("./getProgress");
+const searchFaqsTool = require("./searchFaqs");
+
 const tools = new Map();
 
 function registerTool(def) {
@@ -17,9 +23,14 @@ function listToolDefs() {
   }));
 }
 
+registerTool(listStudentsTool);
+registerTool(getRoadmapTool);
+registerTool(listSessionsTool);
+registerTool(getProgressTool);
+registerTool(searchFaqsTool);
+
 module.exports = {
   registerTool,
   getTool,
   listToolDefs,
 };
-
