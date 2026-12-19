@@ -43,3 +43,4 @@ describe("GET /tools catalog", () => {
     expect(listStudents.description).toMatch(/needs_clarification/);
   });
 });
+
