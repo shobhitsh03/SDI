@@ -67,7 +67,7 @@ describe("reschedule_session", () => {
     );
   });
 
-  test("repeating exact same reschedule is idempotent and does not double-log", async () => {
+  test("repeating exact same reschedule is idempotent, while moving back updates state", async () => {
     const reqBody = {
       caller_id: "P014",
       role: "parent",
@@ -81,6 +81,26 @@ describe("reschedule_session", () => {
     expect(r1.body.ok).toBe(true);
     expect(r2.body).toEqual(r1.body);
     expect(readActionLogs()).toHaveLength(1);
+
+    // Move to a different slot, then back to Dec 28: state must update to Dec 28 (not stay stuck on Dec 27).
+    const r3 = await callTool("reschedule_session", {
+      caller_id: "P014",
+      role: "parent",
+      args: { session_id: "S005", new_datetime: "2026-12-27T17:30:00+05:30" },
+    });
+    expect(r3.body.ok).toBe(true);
+    const r4 = await callTool("reschedule_session", reqBody);
+    expect(r4.body.ok).toBe(true);
+
+    const list = await callTool("list_sessions", {
+      caller_id: "P014",
+      role: "parent",
+      args: { student_id: "ST014", status: "upcoming" },
+    });
+    expect(list.body.data.sessions.find((s) => s.session_id === "S005").start).toBe(
+      "2026-12-28T17:30:00+05:30"
+    );
+    expect(readActionLogs()).toHaveLength(3);
   });
 
   test("teens cannot reschedule sessions", async () => {

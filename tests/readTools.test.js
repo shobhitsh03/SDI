@@ -342,14 +342,35 @@ describe("search_faqs", () => {
     expect(none.body.error.code).toBe("not_found");
   });
 
-  test("matches basic verb forms like pause/paused", async () => {
-    const res = await callTool("search_faqs", {
+  test("matches basic verb forms and policy/category paraphrases without guessing", async () => {
+    const pause = await callTool("search_faqs", {
       caller_id: "P001",
       role: "parent",
       args: { query: "can I pause the programme" },
     });
-    expect(res.body.ok).toBe(true);
-    expect(res.body.data.results[0].faq_id).toBe("F011");
+    expect(pause.body.data.results[0].faq_id).toBe("F011");
+
+    const reschedulePolicy = await callTool("search_faqs", {
+      caller_id: "P001",
+      role: "parent",
+      args: { query: "reschedule policy" },
+    });
+    expect(reschedulePolicy.body.data.results[0].faq_id).toBe("F017");
+    expect(reschedulePolicy.body.data.results.some((r) => r.faq_id === "F002")).toBe(false);
+
+    const privacyPolicy = await callTool("search_faqs", {
+      caller_id: "P001",
+      role: "parent",
+      args: { query: "privacy policy" },
+    });
+    expect(privacyPolicy.body.data.results[0].faq_id).toBe("F019");
+
+    const instalments = await callTool("search_faqs", {
+      caller_id: "P001",
+      role: "parent",
+      args: { query: "can I pay in instalments" },
+    });
+    expect(instalments.body.data.results[0].faq_id).toBe("F014");
   });
 });
 

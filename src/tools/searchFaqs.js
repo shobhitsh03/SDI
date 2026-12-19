@@ -8,6 +8,7 @@ const STOP_WORDS = new Set([
   "who", "whom", "which", "how", "why", "if", "of", "in", "on",
   "at", "to", "for", "from", "with", "about", "by", "as", "or",
   "and", "not", "get", "got", "has", "have", "had",
+  "policy", "policies", "rule", "rules",
 ]);
 
 function stem(token) {
@@ -50,8 +51,9 @@ function deduplicateByLatestQuestion(faqs) {
 
 function tokensMatch(a, b) {
   if (a === b) return true;
-  // Handle simple -d/-ed verb endings (e.g. "pause" <-> "paused", "reschedule" <-> "rescheduled").
+  // Handle simple -d/-ed verb endings and pay/payment (e.g. "pause" <-> "paused").
   const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+  if (short === "pay" && long === "payment") return true;
   return short.length >= 4 && (long === `${short}d` || long === `${short}ed`);
 }
 
@@ -108,6 +110,12 @@ const searchFaqsTool = {
     for (const faq of latestFaqs) {
       const qTokens = new Set(tokenize(faq.question));
       const aTokens = new Set(tokenize(faq.answer));
+      // Include non-generic category label (e.g. "privacy") so "privacy policy" finds F019.
+      if (faq.category && !["general", "internal", "sessions", "support"].includes(faq.category)) {
+        for (const ct of tokenize(faq.category)) {
+          aTokens.add(ct);
+        }
+      }
 
       let qMatches = 0;
       let totalMatches = 0;

@@ -69,7 +69,7 @@ const rescheduleSessionTool = {
       session_id: args.session_id,
       new_datetime: parsedNew.isoIst,
     });
-    if (state.completedActions.has(actionKey)) {
+    if (state.completedActions.has(actionKey) && session.start === parsedNew.isoIst) {
       return state.completedActions.get(actionKey);
     }
 
