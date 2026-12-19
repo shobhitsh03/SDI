@@ -66,3 +66,4 @@ Dataset counts: 15 students, 15 parents, 3 coaches, 14 roadmaps, 69 session rows
   - `F018` (`2026-07-15`, current): pro-rata refund within 14 days of start date, no refunds after.
 - *Decision:* Treat FAQs older than 12 months relative to `meta.now` (`< 2025-12-21`) as stale (`F002`, `F003`). For duplicate questions, suppress superseded older entries and return the latest authoritative version (`F017`, `F018`). Mark any remaining stale FAQ returned with `stale: true`.
 - **Clean checks:** All 3 coaches have 5 assigned students; no duplicate emails or phone numbers; all `progress_logs.json` dates are `<= meta.now` and `>= student.joined_on`; all `logged_by` values are valid coach IDs; all `roadmaps.json` have `updated_at: "2026-12-01"`.
+
