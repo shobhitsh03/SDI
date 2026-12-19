@@ -381,3 +381,4 @@ describe("Malformed JSON & clean action logging", () => {
     expect(readActionLogs()).toHaveLength(0);
   });
 });
+
