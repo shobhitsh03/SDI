@@ -48,6 +48,20 @@ function deduplicateByLatestQuestion(faqs) {
   return Array.from(latestByQuestion.values());
 }
 
+function tokensMatch(a, b) {
+  if (a === b) return true;
+  // Handle simple -d/-ed verb endings (e.g. "pause" <-> "paused", "reschedule" <-> "rescheduled").
+  const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+  return short.length >= 4 && (long === `${short}d` || long === `${short}ed`);
+}
+
+function hasToken(tokenSet, target) {
+  for (const candidate of tokenSet) {
+    if (tokensMatch(candidate, target)) return true;
+  }
+  return false;
+}
+
 const searchFaqsTool = {
   name: "search_faqs",
   description: [
@@ -98,8 +112,8 @@ const searchFaqsTool = {
       let qMatches = 0;
       let totalMatches = 0;
       for (const token of queryTokens) {
-        const inQ = qTokens.has(token);
-        const inA = aTokens.has(token);
+        const inQ = hasToken(qTokens, token);
+        const inA = hasToken(aTokens, token);
         if (inQ) qMatches += 1;
         if (inQ || inA) totalMatches += 1;
       }

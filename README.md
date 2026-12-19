@@ -6,7 +6,7 @@ A minimal, fail-closed HTTP tool server (Node.js 18+, Express, plain CommonJS) e
 
 ```bash
 npm install && npm start   # starts on http://localhost:8000 (or $PORT)
-npm test                   # runs Jest + supertest suite (84 tests)
+npm test                   # runs Jest + supertest suite (85 tests)
 ```
 
 Endpoints: `GET /tools`, `POST /reset`, `POST /tools/<tool_name>` with `{ caller_id, role, args }`. Responses always use `{ ok: true, data }` or `{ ok: false, error: { code, message } }` (`forbidden`, `not_found`, `invalid_request`, `needs_clarification`). Tool results return HTTP `200`; malformed JSON returns HTTP `400` with the same JSON envelope (never HTML).

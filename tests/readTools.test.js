@@ -341,5 +341,15 @@ describe("search_faqs", () => {
     });
     expect(none.body.error.code).toBe("not_found");
   });
+
+  test("matches basic verb forms like pause/paused", async () => {
+    const res = await callTool("search_faqs", {
+      caller_id: "P001",
+      role: "parent",
+      args: { query: "can I pause the programme" },
+    });
+    expect(res.body.ok).toBe(true);
+    expect(res.body.data.results[0].faq_id).toBe("F011");
+  });
 });
 
